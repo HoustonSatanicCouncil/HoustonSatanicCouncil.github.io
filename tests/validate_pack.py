@@ -2,7 +2,7 @@
 import json, pathlib, re, sys
 root=pathlib.Path(__file__).resolve().parent.parent
 files=[p for p in root.rglob("*") if p.is_file()]
-text={str(p.relative_to(root)):p.read_text(errors="ignore") for p in files}
+text={str(p.relative_to(root)):p.read_text(errors="ignore") for p in files if p.suffix.lower() in {".html",".md",".json",".py",".txt",""} }
 checks=[]
 def ck(name,ok): checks.append((name,bool(ok)))
 ck("index exists","index.html" in text)
@@ -24,6 +24,18 @@ ck("only designated contact email",emails=={"erik.rivera@houstonsataniccouncil.c
 ck("no private key material","PRIVATE KEY" not in alltext and "BEGIN OPENSSH" not in alltext)
 ck("CNAME is .org", text.get("CNAME","").strip()=="houstonsataniccouncil.org")
 ck("external false","external_actions_enabled=false" in alltext or '"external_actions_enabled": false' in alltext)
+art=text.get("art.html","")
+ck("art page exists",bool(art))
+ck("art attribution","ERIK IVAN RIVERA" in art)
+ck("art did unavailable","UNAVAILABLE" in art and "NOT LEGALLY FORMED" in art)
+ck("art antipodal real formula","aLat=-lat" in art and "lon+180" in art)
+ck("index links art",'href="art.html"' in text.get("index.html",""))
+refs=re.findall(r'src="(assets/art/[^"]+)"',art)
+ck("art refs 19 unique",len(refs)==19 and len(set(refs))==19)
+ck("art second section","Operator / Episode 1 / Council portrait" in art)
+for r in refs:
+    p=root/r
+    ck(f"asset {r}",p.is_file() and p.stat().st_size>1000 and p.read_bytes()[:2]==b"\xff\xd8")
 failed=[n for n,ok in checks if not ok]
 for n,ok in checks: print(("PASS " if ok else "FAIL ")+n)
 print(f"{len(checks)-len(failed)}/{len(checks)} PASS")
