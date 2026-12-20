@@ -1,0 +1,32 @@
+{
+  "_status": "TEMPLATE \u2014 NOT ACTIVE. Do not publish as a live DID document. Replace the placeholder public key with Erik's real Ed25519 public key (generated in Termux, private key custodied by Erik only), remove this field, then publish at /.well-known/did.json on the chosen domain.",
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1"
+  ],
+  "id": "did:web:houstonsataniccouncil.store",
+  "verificationMethod": [
+    {
+      "id": "did:web:houstonsataniccouncil.store#key-1",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:web:houstonsataniccouncil.store",
+      "publicKeyMultibase": "zPLACEHOLDER_NOT_A_REAL_KEY_REPLACE_IN_TERMUX"
+    }
+  ],
+  "authentication": [
+    "did:web:houstonsataniccouncil.store#key-1"
+  ],
+  "assertionMethod": [
+    "did:web:houstonsataniccouncil.store#key-1"
+  ],
+  "capabilityInvocation": [
+    "did:web:houstonsataniccouncil.store#key-1"
+  ],
+  "service": [
+    {
+      "id": "did:web:houstonsataniccouncil.store#council-site",
+      "type": "LinkedDomains",
+      "serviceEndpoint": "https://houstonsataniccouncil.store"
+    }
+  ]
+}

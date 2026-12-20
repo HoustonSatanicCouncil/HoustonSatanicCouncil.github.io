@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Houston Satanic Council — DID Digital Identity</title>
+<meta name="description" content="Houston Satanic Council decentralized architectural organization and self-sovereign DID digital identity framework. Developing, not legally formed, membership not open.">
+<style>
+:root{--bg:#07060c;--panel:#120e1f;--ink:#f2ecff;--mut:#b9aede;--acc:#ff2e88;--acc2:#39f5d0;--gold:#e8c66a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 600px at 50% -10%,#2a1052,var(--bg));color:var(--ink);font-family:system-ui,sans-serif;line-height:1.55}
+main{max-width:880px;margin:auto;padding:24px 18px 64px}h1{font-size:2rem;line-height:1.15}h2{color:var(--gold);margin-top:2rem}
+.card{background:var(--panel);border:1px solid #35265e;border-radius:14px;padding:18px;margin:14px 0}
+.badge{display:inline-block;border:1px solid var(--acc2);color:var(--acc2);border-radius:999px;padding:2px 10px;font-size:.85rem}
+.warn{border-color:var(--acc)}code{color:var(--acc2);word-break:break-all}a{color:var(--acc2)}.mut{color:var(--mut)}
+</style></head><body><main>
+<p class="badge">DEVELOPING · NOT LEGALLY FORMED · MEMBERSHIP NOT OPEN</p>
+<h1>𖤐 Houston Satanic Council</h1>
+<p><strong>Decentralized architectural organization · Self-sovereign identity (DID digital ID)</strong></p>
+<p class="mut">by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"</p>
+<div class="card warn"><h2>Identity status: UNAVAILABLE</h2>
+<p>No DID is active yet. Erik chose the domain: the council identifier is <code>did:web:houstonsataniccouncil.org</code>.
+It becomes real only when Erik generates his own keypair in Termux, custodies the private key
+himself (never in this repo, never in chat), and publishes the signed DID document at
+<code>/.well-known/did.json</code>. Until then, credential issuance is <strong>UNAVAILABLE</strong>
+and no identity document on this site is live.</p></div>
+<div class="card"><h2>How the DID binds to the domain</h2>
+<p><code>did:web:&lt;domain&gt;</code> resolves over HTTPS to
+<code>https://&lt;domain&gt;/.well-known/did.json</code>. Whoever controls the domain and the
+private key controls the identifier — no central registrar of identity, no platform account
+as the root of trust. GitHub Pages serves the document; the domain is Erik's; the key is Erik's.</p>
+<ul>
+<li><strong>Verification methods</strong> — Ed25519 public keys in the DID document (template in <code>identity/</code>).</li>
+<li><strong>Authentication</strong> — proving control of the identifier by signing a challenge.</li>
+<li><strong>Assertion</strong> — signing verifiable credentials as issuer.</li>
+<li><strong>Key rotation</strong> — publish a new key, overlap, retire the old; runbook included.</li>
+</ul></div>
+<div class="card"><h2>Verifiable credentials (design only)</h2>
+<ul>
+<li><code>CouncilRoleCredential</code> — a named council seat, term-bound, revocable.</li>
+<li><code>CouncilMembershipCredential</code> — membership, only when membership opens.</li>
+<li><code>NodeOperatorCredential</code> — a member node in the decentralized registry.</li>
+<li><code>ConsentReceiptCredential</code> — what was consented, when, and how to revoke.</li>
+</ul>
+<p>Issuance is <strong>UNAVAILABLE</strong> until issuer keys exist and Erik approves the issuer setup.
+Holders keep credentials in their own wallet; the council publishes only public keys and
+revocation status — never member personal data.</p></div>
+<div class="card"><h2>Consent &amp; revocation</h2>
+<p>Consent-first, sovereign lair: no credential, registry entry, or publication without informed
+consent; consent can be withdrawn, withdrawal revokes the credential and purges held material.
+Revocation is published as status, not as personal data.</p></div>
+<div class="card"><h2>Decentralized architecture</h2>
+<ul>
+<li><strong>Member nodes</strong> — each member is a node with their own DID; the registry records
+public identifiers and roles only, by consent.</li>
+<li><strong>Governance transparency</strong> — decisions, charters, and credential schemas in public
+Git history; anyone can audit what changed and when.</li>
+<li><strong>No single throat</strong> — domain + GitHub org + member-held keys; losing any one
+service does not erase the identity, and key recovery is documented before it is needed.</li>
+</ul></div>
+<div class="card"><h2>Standing</h2>
+<p>Modern, non-theistic, symbolic Satanism: self-sovereignty, inquiry, integration of opposites,
+consent. Developing organization, not yet legally formed. No affiliation with or recognition by
+The Satanic Temple, Church of Satan, or any other body is claimed. Membership is not open.
+Contact: <a href="mailto:erik.rivera@houstonsataniccouncil.com">erik.rivera@houstonsataniccouncil.com</a></p>
+<p class="mut">external_actions_enabled=false · by ERIK IVAN RIVERA AKA "S𖤐S" DBA "D3M13N 𖤐 CAPSULECRAFT"</p></div>
+</main></body></html>
