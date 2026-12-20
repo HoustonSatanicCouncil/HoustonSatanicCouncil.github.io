@@ -40,6 +40,15 @@ ck("consent default off",'id="consent" type="checkbox"' in art and 'id="consent"
 for r in refs:
     p=root/r
     ck(f"asset {r}",p.is_file() and p.stat().st_size>1000 and p.read_bytes()[:2]==b"\xff\xd8")
+hier=text.get("hierarchy.html","")
+ck("hierarchy page exists",bool(hier))
+for s in ["Initiate","Sovereign −9","SELF-4179","Frontplane","Underground","Concurrent Union","Triangulation","Vinculum","Mulucniv","CouncilRoleCredential","CouncilMembershipCredential","NodeOperatorCredential","ConsentReceiptCredential","UNAVAILABLE","NOT LEGALLY FORMED","MEMBERSHIP NOT OPEN","UNSET","none collected","approval gate","anti-gatekeeping","external_actions_enabled=false","ERIK IVAN RIVERA","did:web:houstonsataniccouncil.org"]:
+    ck(f"hierarchy {s}",s in hier)
+ck("index links hierarchy",'href="hierarchy.html"' in text.get("index.html",""))
+ck("art links hierarchy",'href="hierarchy.html"' in art)
+ck("hierarchy links back",'href="index.html"' in hier and 'href="art.html"' in hier)
+hrefs=re.findall(r'src="(assets/art/[^"]+)"',hier)
+ck("hierarchy reuses existing art",len(hrefs)>=2 and all((root/r).is_file() for r in hrefs))
 failed=[n for n,ok in checks if not ok]
 for n,ok in checks: print(("PASS " if ok else "FAIL ")+n)
 print(f"{len(checks)-len(failed)}/{len(checks)} PASS")
