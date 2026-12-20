@@ -33,6 +33,10 @@ ck("index links art",'href="art.html"' in text.get("index.html",""))
 refs=re.findall(r'src="(assets/art/[^"]+)"',art)
 ck("art refs 19 unique",len(refs)==19 and len(set(refs))==19)
 ck("art second section","Operator / Episode 1 / Council portrait" in art)
+for s in ["SELF-4179","R01L 4179","Z = 1.778 m","62 bpm","45 ms","I_up","I_down","UNRESOLVED","StressProxy","Vinculum","Mulucniv","consent","Web Bluetooth","d3m13n.houstonsataniccouncil.info","aTheta=180-theta"]:
+    ck(f"person-node {s}",s in art)
+ck("iup blank no guessed value",'id="iup" type="number" step="any" placeholder=' in art and 'id="idown" type="number" step="any" placeholder=' in art)
+ck("consent default off",'id="consent" type="checkbox"' in art and 'id="consent" type="checkbox" checked' not in art)
 for r in refs:
     p=root/r
     ck(f"asset {r}",p.is_file() and p.stat().st_size>1000 and p.read_bytes()[:2]==b"\xff\xd8")

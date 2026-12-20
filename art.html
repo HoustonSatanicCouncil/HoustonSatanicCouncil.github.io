@@ -90,6 +90,43 @@ personal coordinates are stored on this page.</p>
 <p class="mut" id="note"></p>
 </div>
 
+<h2>Person-as-node essentials — SELF-4179 antipodal potentials</h2>
+<div class="card">
+<p><strong>Node SELF-4179</strong> · Ring <strong>R01L 4179</strong> · Zenith-axis
+<strong>Z = 1.778 m</strong> (5'10") · Baseline resting HR <strong>62 bpm</strong> ·
+RMSSD <strong>45 ms</strong>. Erik-supplied baseline values, shown as reference —
+not a live reading.</p>
+<ul>
+<li><strong>Vinculum = node:</strong> SELF-4179 at entered coordinates, zenith-axis up (+Z).</li>
+<li><strong>Mulucniv = antipode:</strong> mirrored node through Earth center — hemisphere,
+season, and clock offset inverted (~12 h solar offset).</li>
+<li><strong>Spherical pair:</strong> colatitude θ = 90° − lat, azimuth φ = lon; antipode
+θ′ = 180° − θ, φ′ = φ ± 180° normalized.</li>
+<li><strong>Potentials:</strong> I_up / I_down are <strong>UNRESOLVED</strong> — Erik's to
+supply, left blank below, never guessed. Mirror display computes only from entered values.</li>
+<li><strong>Consent-first telemetry:</strong> no frame shown or stored without consent.
+Live ring status: <strong>UNAVAILABLE</strong> until Erik connects R01L 4179 via Web
+Bluetooth (Chrome/Edge, vendor app closed).</li>
+<li><strong>DID cross-verification:</strong> council identity at
+<code>did:web:houstonsataniccouncil.org</code> mirrored by operator node
+<code>d3m13n.houstonsataniccouncil.info</code> — dual-node check, identity still
+<strong>UNAVAILABLE / NOT ACTIVE</strong> until Erik's key ceremony.</li>
+</ul>
+<label for="iup">I_up potential (Erik-supplied, blank = UNRESOLVED)</label>
+<input id="iup" type="number" step="any" placeholder="UNRESOLVED — Erik supplies">
+<label for="idown">I_down potential (Erik-supplied, blank = UNRESOLVED)</label>
+<input id="idown" type="number" step="any" placeholder="UNRESOLVED — Erik supplies">
+<label for="stress">StressProxy (entered value only, blank = none)</label>
+<input id="stress" type="number" step="any" placeholder="blank = no value">
+<label><input id="consent" type="checkbox" style="width:auto"> I consent to telemetry display in this tab (default off; nothing sent or stored)</label>
+<button id="potentials" type="button">Mirror potentials to antipode</button>
+<div class="nodes">
+<div class="node"><strong>Vinculum · SELF-4179</strong><p id="vinOut" class="mut">Awaiting entered potentials.</p></div>
+<div class="node anti"><strong>Mulucniv · antipode</strong><p id="mulOut" class="mut">Awaiting entered potentials.</p></div>
+</div>
+<p class="mut" id="telemetryOut">Telemetry: UNAVAILABLE — consent off, no ring connected. No frame shown or stored.</p>
+</div>
+
 <div class="card">
 <p>Modern, non-theistic, symbolic Satanism: self-sovereignty, inquiry, integration of opposites,
 consent. Developing organization, not yet legally formed. No affiliation with or recognition by
@@ -110,9 +147,27 @@ document.getElementById('calc').addEventListener('click',function(){
   }
   var aLat=-lat;
   var aLon=lon+180; while(aLon>180)aLon-=360; while(aLon<=-180)aLon+=360;
-  n.innerHTML='Latitude <code>'+fmt(lat)+'°</code><br>Longitude <code>'+fmt(lon)+'°</code>';
-  a.innerHTML='Latitude <code>'+fmt(aLat)+'°</code><br>Longitude <code>'+fmt(aLon)+'°</code>';
-  note.textContent='Antipode computed locally: lat → −lat, lon → lon ± 180° normalized. Straight-line through Earth center; surface distance is half Earth circumference (~20,015 km).';
+  var theta=90-lat, aTheta=180-theta;
+  function hemi(v){return v>0?'Northern':(v<0?'Southern':'Equator');}
+  function season(v){return v>0?'opposite-season pair (N)':(v<0?'opposite-season pair (S)':'equatorial');}
+  n.innerHTML='<strong>Vinculum · node</strong><br>Latitude <code>'+fmt(lat)+'°</code><br>Longitude <code>'+fmt(lon)+'°</code><br>Spherical θ <code>'+fmt(theta)+'°</code> φ <code>'+fmt(lon)+'°</code><br>'+hemi(lat)+' hemisphere · '+season(lat);
+  a.innerHTML='<strong>Mulucniv · antipode</strong><br>Latitude <code>'+fmt(aLat)+'°</code><br>Longitude <code>'+fmt(aLon)+'°</code><br>Spherical θ′ <code>'+fmt(aTheta)+'°</code> φ′ <code>'+fmt(aLon)+'°</code><br>'+hemi(aLat)+' hemisphere · '+season(aLat)+'<br>Clock offset inverted (~12 h solar)';
+  note.textContent='Antipode computed locally: lat → −lat, lon → lon ± 180° normalized; θ′ = 180° − θ. Hemisphere, season and clock offset invert. Straight-line through Earth center; surface distance is half Earth circumference (~20,015 km).';
+});
+document.getElementById('potentials').addEventListener('click',function(){
+  function val(id){var v=parseFloat(document.getElementById(id).value);return isFinite(v)?v:null;}
+  var up=val('iup'),down=val('idown'),stress=val('stress');
+  var vin=document.getElementById('vinOut'),mul=document.getElementById('mulOut');
+  function show(v){return v===null?'UNRESOLVED':fmt(v);}
+  var balance=(up!==null&&down!==null)?fmt(up-down):'UNRESOLVED';
+  vin.innerHTML='I_up <code>'+show(up)+'</code><br>I_down <code>'+show(down)+'</code><br>StressProxy <code>'+show(stress)+'</code><br>Balance I_up − I_down <code>'+balance+'</code>';
+  mul.innerHTML='Mirrored I_up <code>'+show(down)+'</code> (from node I_down)<br>Mirrored I_down <code>'+show(up)+'</code> (from node I_up)<br>StressProxy mirror <code>'+show(stress)+'</code><br>Balance inverted <code>'+(balance==='UNRESOLVED'?'UNRESOLVED':fmt(-(up-down)))+'</code>';
+});
+document.getElementById('consent').addEventListener('change',function(){
+  var t=document.getElementById('telemetryOut');
+  t.textContent=this.checked
+    ? 'Telemetry: UNAVAILABLE — consent on in this tab, but no ring connected. Connect R01L 4179 via Web Bluetooth (Chrome/Edge, vendor app closed). Nothing sent or stored.'
+    : 'Telemetry: UNAVAILABLE — consent off, no ring connected. No frame shown or stored.';
 });
 </script>
 </body></html>
